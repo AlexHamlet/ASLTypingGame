@@ -3,11 +3,14 @@ import mediapipe as mp
 import numpy as np
 import csv
 import os
+import typing
+
 
 # Initialize MediaPipe Hands
 mp_hands = mp.solutions.hands
 hands = mp_hands.Hands(static_image_mode=False, max_num_hands=1, min_detection_confidence=0.7)
-mp_draw = mp.solutions.drawing_utils
+print(typing.get_type_hints(mp_hands.Hands))
+# mp_draw = mp.solutions.drawing_utils
 
 # Init counts for session
 counts: dict[str: int] = {'A': 0, 'B': 0, 'C': 0, 'D': 0, 'E': 0,
@@ -16,6 +19,7 @@ counts: dict[str: int] = {'A': 0, 'B': 0, 'C': 0, 'D': 0, 'E': 0,
           'P': 0, 'Q': 0, 'R': 0, 'S': 0, 'T': 0,
           'U': 0, 'V': 0, 'W': 0, 'X': 0, 'Y': 0,
           'Z': 0,}
+
 
 # Prepare Output file
 csv_filename:str = 'hand_data.csv'
@@ -38,9 +42,9 @@ while True:
     img_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     results = hands.process(img_rgb)
 
-    if results.multi_hand_landmarks:
-        for hand_landmarks in results.multi_hand_landmarks:
-            mp_draw.draw_landmarks(frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
+    # if results.multi_hand_landmarks:
+    #     for hand_landmarks in results.multi_hand_landmarks:
+    #         mp_draw.draw_landmarks(frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
 
     # cv2.putText(frame, str(counts), (0, 30), cv2.FONT_HERSHEY_SIMPLEX, .5, (0,255,0), 2)
     cv2.imshow("ASL A-Z Data Collector", frame)
